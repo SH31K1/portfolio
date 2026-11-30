@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheik Dawood — Cybersecurity Analyst Portfolio</title>
+<meta name="description" content="Sheik Dawood — Final-year B.Sc IT (Cybersecurity) student specializing in web application security and penetration testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ink:#0A0C10;
+  --surface:#12161E;
+  --surface-2:#1A2029;
+  --line:#262E3A;
+  --line-soft:rgba(255,255,255,0.05);
+  --text:#ECEEF1;
+  --muted:#8B95A3;
+  --teal:#3ECF8E;
+  --teal-dim:rgba(62,207,142,0.12);
+  --gold:#E3B873;
+  --coral:#FF6B5B;
+
+  --display:'Space Grotesk', sans-serif;
+  --body:'Inter', sans-serif;
+  --mono:'IBM Plex Mono', monospace;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*{margin:0; padding:0; box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+img{max-width:100%; display:block;}
+:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.wrap{
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 32px;
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+}
+
+.section{
+  padding:120px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+@media (max-width:760px){
+  .section{padding:80px 0;}
+}
+
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap:20px;
+  margin-bottom:64px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:0.85rem;
+  color:var(--teal);
+  letter-spacing:0.05em;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--teal);
+  flex-shrink:0;
+}
+.sec-title{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(1.6rem, 3.2vw, 2.3rem);
+  letter-spacing:-0.01em;
+}
+.sec-lede{
+  color:var(--muted);
+  max-width:560px;
+  margin:-40px 0 56px;
+  font-size:1rem;
+}
+
+/* reveal-on-scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,12,16,0.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:1140px;
+  margin:0 auto;
+  padding:20px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+@media (max-width:640px){
+  .nav-inner{padding:18px 20px;}
+}
+.logo{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:-0.01em;
+  text-decoration:none;
+}
+.logo span{color:var(--teal);}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:36px;
+  list-style:none;
+}
+.nav-links a{
+  font-family:var(--body);
+  font-size:0.88rem;
+  font-weight:500;
+  color:var(--muted);
+  text-decoration:none;
+  transition:color 0.15s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible{color:var(--text);}
+
+.nav-cta{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  font-weight:500;
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid var(--line);
+  padding:9px 18px;
+  border-radius:3px;
+  transition:border-color 0.15s ease, color 0.15s ease;
+  white-space:nowrap;
+}
+.nav-cta:hover{border-color:var(--teal); color:var(--teal);}
+
+.nav-toggle{
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:0.8rem;
+  padding:7px 14px;
+  border-radius:3px;
+  cursor:pointer;
+}
+
+@media (max-width:860px){
+  .nav-links{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:flex-start;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+    padding:20px 32px;
+    gap:18px;
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-toggle{display:inline-block;}
+  .nav-cta{display:none;}
+  .nav-links .nav-cta{
+    display:inline-block;
+    margin-top:6px;
+  }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:88px 0 110px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.3fr 0.9fr;
+  gap:64px;
+  align-items:start;
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr; gap:48px;}
+}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:0.8rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:22px;
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background:var(--teal);
+  margin-right:10px;
+  vertical-align:middle;
+  border-radius:1px;
+}
+
+.hero h1{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(2.4rem, 5.4vw, 4rem);
+  line-height:1.12;
+  letter-spacing:-0.015em;
+  margin-bottom:26px;
+  max-width:640px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--teal);
+}
+.hero .lede{
+  color:var(--muted);
+  font-size:1.08rem;
+  max-width:520px;
+  margin-bottom:40px;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.btn{
+  font-family:var(--body);
+  font-size:0.92rem;
+  font-weight:600;
+  padding:14px 28px;
+  border-radius:3px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn-primary{
+  background:var(--teal);
+  color:#0A0C10;
+}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{
+  border:1px solid var(--line);
+  color:var(--text);
+}
+.btn-ghost:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-2px);}
+
+/* ---- Scorecard panel (signature element) ---- */
+.scorecard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  position:relative;
+  padding:32px;
+}
+.scorecard::before, .scorecard::after,
+.scorecard .corner-tl, .scorecard .corner-br{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  border:1.5px solid var(--teal);
+}
+.scorecard .corner-tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+.scorecard .corner-br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+
+.scorecard-label{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.scorecard-rows{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding-bottom:24px;
+  margin-bottom:24px;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:0.85rem;
+}
+.scorecard-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+}
+.scorecard-row .k{color:var(--muted);}
+.scorecard-row .v{color:var(--text); text-align:right;}
+.status-live{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--teal);
+}
+.status-dot{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--teal);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%, 100%{opacity:1;}
+  50%{opacity:0.35;}
+}
+
+.scorecard-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.stat-num{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.7rem;
+  color:var(--gold);
+  line-height:1.1;
+  margin-bottom:4px;
+}
+.stat-label{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  color:var(--muted);
+  letter-spacing:0.04em;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:64px;
+}
+@media (max-width:840px){
+  .about-grid{grid-template-columns:1fr; gap:40px;}
+}
+.about-body p{
+  color:var(--muted);
+  margin-bottom:20px;
+  font-size:1.02rem;
+}
+.about-body p:last-child{margin-bottom:0;}
+.about-body strong{
+  color:var(--text);
+  font-weight:600;
+}
+
+.fact-list{
+  list-style:none;
+  font-size:0.92rem;
+}
+.fact-list li{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.fact-list li:first-child{padding-top:0;}
+.fact-list li:last-child{border-bottom:none; padding-bottom:0;}
+.fact-list .k{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.fact-list .v{color:var(--text);}
+.fact-list .v a{color:var(--teal); text-decoration:none;}
+.fact-list .v a:hover{text-decoration:underline;}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-layout{
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:64px;
+  align-items:center;
+}
+@media (max-width:920px){
+  .skills-layout{grid-template-columns:1fr; gap:48px;}
+}
+
+.radar-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.radar-wrap svg{width:100%; max-width:360px; height:auto;}
+.radar-grid-line{
+  fill:none;
+  stroke:var(--line);
+  stroke-width:1;
+}
+.radar-axis{
+  stroke:var(--line);
+  stroke-width:1;
+}
+.radar-shape{
+  fill:var(--teal-dim);
+  stroke:var(--teal);
+  stroke-width:2;
+  stroke-linejoin:round;
+}
+.radar-point{
+  fill:var(--gold);
+}
+.radar-label{
+  font-family:var(--mono);
+  font-size:9.5px;
+  fill:var(--muted);
+}
+.radar-caption{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  color:var(--muted);
+  text-align:center;
+  margin-top:20px;
+  letter-spacing:0.04em;
+}
+
+.skill-groups{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px 48px;
+}
+@media (max-width:600px){
+  .skill-groups{grid-template-columns:1fr; gap:36px;}
+}
+.skill-group h3{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.02rem;
+  margin-bottom:18px;
+  color:var(--text);
+}
+.skill-row{margin-bottom:14px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-row-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:0.88rem;
+  margin-bottom:8px;
+  color:var(--text);
+}
+.meter{
+  height:6px;
+  background:var(--surface-2);
+  border-radius:1px;
+  position:relative;
+  overflow:hidden;
+}
+.meter-fill{
+  height:100%;
+  background:var(--teal);
+}
+.meter::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(20% - 3px),
+    var(--ink) calc(20% - 3px),
+    var(--ink) 20%
+  );
+  pointer-events:none;
+}
+
+/* ============================================================
+   TIMELINE (Experience & Education)
+   ============================================================ */
+.timeline{
+  display:flex;
+  flex-direction:column;
+}
+.timeline-row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:40px;
+  padding:32px 0;
+  border-top:1px solid var(--line-soft);
+}
+.timeline-row:first-child{border-top:none; padding-top:0;}
+.timeline-row:last-child{padding-bottom:0;}
+@media (max-width:680px){
+  .timeline-row{grid-template-columns:1fr; gap:8px;}
+}
+.timeline-date{
+  font-family:var(--mono);
+  font-size:0.8rem;
+  color:var(--teal);
+  letter-spacing:0.04em;
+}
+.timeline-content h3{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.1rem;
+  margin-bottom:8px;
+}
+.timeline-content p{
+  color:var(--muted);
+  font-size:0.95rem;
+  max-width:620px;
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+.project-row{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:40px;
+  padding:48px 0;
+  border-top:1px solid var(--line-soft);
+}
+.project-row:first-child{border-top:none; padding-top:0;}
+.project-row:last-child{padding-bottom:0;}
+@media (max-width:760px){
+  .project-row{grid-template-columns:1fr; gap:16px;}
+}
+.project-index{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.6rem;
+  color:var(--line);
+}
+.project-body h3{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.35rem;
+  margin-bottom:14px;
+  letter-spacing:-0.01em;
+}
+.project-body > p{
+  color:var(--muted);
+  font-size:1rem;
+  max-width:680px;
+  margin-bottom:22px;
+}
+.project-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:20px;
+}
+.project-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.project-tags span{
+  font-family:var(--mono);
+  font-size:0.74rem;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:5px 12px;
+  border-radius:2px;
+}
+.project-link{
+  font-family:var(--mono);
+  font-size:0.85rem;
+  color:var(--teal);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.project-link:hover{text-decoration:underline;}
+
+/* ============================================================
+   CREDENTIALS
+   ============================================================ */
+.cred-sub{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:28px;
+}
+.cred-sub:not(:first-child){margin-top:64px;}
+
+.cert-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:1px;
+  background:var(--line-soft);
+  border:1px solid var(--line-soft);
+}
+.cert-card{
+  background:var(--ink);
+  padding:28px;
+}
+.cert-issuer{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--teal);
+  display:block;
+  margin-bottom:10px;
+}
+.cert-card h3{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.02rem;
+  margin-bottom:10px;
+}
+.cert-card p{
+  color:var(--muted);
+  font-size:0.88rem;
+}
+
+.rank-list{
+  display:flex;
+  flex-direction:column;
+}
+.rank-row{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:32px;
+  align-items:baseline;
+  padding:24px 0;
+  border-top:1px solid var(--line-soft);
+}
+.rank-row:first-child{border-top:none; padding-top:0;}
+.rank-row:last-child{padding-bottom:0;}
+@media (max-width:600px){
+  .rank-row{grid-template-columns:1fr; gap:6px;}
+}
+.rank-value{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.6rem;
+  color:var(--gold);
+}
+.rank-row p{
+  color:var(--muted);
+  font-size:0.95rem;
+}
+.rank-row strong{color:var(--text);}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-section{
+  padding-bottom:100px;
+}
+.contact-head h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(2rem, 5vw, 3.4rem);
+  letter-spacing:-0.01em;
+  margin-bottom:24px;
+  max-width:680px;
+}
+.contact-head h2 em{
+  font-style:normal;
+  color:var(--teal);
+}
+.contact-head p{
+  color:var(--muted);
+  font-size:1.05rem;
+  max-width:520px;
+  margin-bottom:48px;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:1px;
+  background:var(--line-soft);
+  border:1px solid var(--line-soft);
+}
+.contact-card{
+  background:var(--ink);
+  padding:28px;
+  text-decoration:none;
+  color:var(--text);
+  transition:background 0.15s ease;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.contact-card:hover{background:var(--surface);}
+.contact-card .icon{
+  width:20px; height:20px;
+  color:var(--teal);
+}
+.contact-card .k{
+  font-family:var(--mono);
+  font-size:0.7rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.contact-card .v{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.02rem;
+  word-break:break-word;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  padding:36px 0;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  font-family:var(--mono);
+  font-size:0.78rem;
+  color:var(--muted);
+}
+.footer-inner a{color:var(--muted); text-decoration:none;}
+.footer-inner a:hover{color:var(--teal);}
+
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">Sheik<span>.</span>Dawood</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-cta" href="Sheik_Dawood_Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Cybersecurity Analyst — In Training</div>
+      <h1>I find the vulnerabilities <em>before attackers do.</em></h1>
+      <p class="lede">Final-year B.Sc Information Technology (Cybersecurity) student specializing in web application security and penetration testing — hands-on with Burp Suite, Nmap, SQLMap, and Kali Linux across the OWASP Top 10, tested in national-level CTFs.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Case Files</a>
+        <a class="btn btn-ghost" href="Sheik_Dawood_Resume.pdf" target="_blank" rel="noopener">Download Résumé</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="scorecard">
+      <span class="corner-tl"></span>
+      <span class="corner-br"></span>
+      <div class="scorecard-label">Security Profile</div>
+      <div class="scorecard-rows">
+        <div class="scorecard-row"><span class="k">Name</span><span class="v">Sheik Dawood</span></div>
+        <div class="scorecard-row"><span class="k">Program</span><span class="v">B.Sc IT (Cybersecurity)</span></div>
+        <div class="scorecard-row"><span class="k">Cohort</span><span class="v">2024 – 2027</span></div>
+        <div class="scorecard-row"><span class="k">Focus</span><span class="v">Web App Security · Pentesting</span></div>
+        <div class="scorecard-row"><span class="k">Status</span><span class="v status-live"><span class="status-dot"></span> Open to roles</span></div>
+      </div>
+      <div class="scorecard-stats">
+        <div>
+          <div class="stat-num">#45</div>
+          <div class="stat-label">HACKQUEST 2K26 — WEB CTF</div>
+        </div>
+        <div>
+          <div class="stat-num">Top 150</div>
+          <div class="stat-label">BLACK HAT USA CTF 2025</div>
+        </div>
+        <div>
+          <div class="stat-num">04</div>
+          <div class="stat-label">CERTIFICATIONS</div>
+        </div>
+        <div>
+          <div class="stat-num">03</div>
+          <div class="stat-label">PROJECTS SHIPPED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Profile</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p>I'm <strong>Sheik Dawood</strong>, a final-year <strong>B.Sc Information Technology (Cybersecurity)</strong> student at Jamal Mohamed College, Tiruchirappalli, affiliated with Bharathidasan University. I'm interested in how web applications fail — and how attackers find those failures before defenders do.</p>
+        <p>My hands-on experience covers reconnaissance and vulnerability assessment using <strong>Burp Suite, Nmap, SQLMap, and Kali Linux</strong>. I've worked through real-world attack scenarios including <strong>XSS, SQL injection, and directory enumeration</strong>, mapped against the <strong>OWASP Top 10</strong>, and tested those skills across multiple national-level CTF competitions.</p>
+        <p>I'm currently looking for an <strong>entry-level penetration testing or cybersecurity analyst role</strong> where I can apply these practical skills to identify and help mitigate real security vulnerabilities.</p>
+      </div>
+      <ul class="fact-list reveal">
+        <li><span class="k">Location</span><span class="v">Tamil Nadu, India</span></li>
+        <li><span class="k">Education</span><span class="v">B.Sc IT (Cybersecurity), 2024–2027</span></li>
+        <li><span class="k">Focus areas</span><span class="v">Web App Security, Penetration Testing</span></li>
+        <li><span class="k">Languages</span><span class="v">Tamil (Native), English (Professional)</span></li>
+        <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/SH31K1" target="_blank" rel="noopener">github.com/SH31K1</a></span></li>
+        <li><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/sheik-dawood" target="_blank" rel="noopener">linkedin.com/in/sheik-dawood</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Capability Matrix</h2>
+    </div>
+    <div class="skills-layout">
+
+      <div class="radar-wrap reveal">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Radar chart of skill domains: App Security 75%, Tools and Platforms 75%, Programming 65%, Networking and Cloud 65%">
+          <!-- grid diamonds -->
+          <polygon class="radar-grid-line" points="170,145 195,170 170,195 145,170"/>
+          <polygon class="radar-grid-line" points="170,120 220,170 170,220 120,170"/>
+          <polygon class="radar-grid-line" points="170,95 245,170 170,245 95,170"/>
+          <polygon class="radar-grid-line" points="170,70 270,170 170,270 70,170"/>
+          <!-- axes -->
+          <line class="radar-axis" x1="170" y1="170" x2="170" y2="70"/>
+          <line class="radar-axis" x1="170" y1="170" x2="270" y2="170"/>
+          <line class="radar-axis" x1="170" y1="170" x2="170" y2="270"/>
+          <line class="radar-axis" x1="170" y1="170" x2="70" y2="170"/>
+          <!-- data shape -->
+          <polygon class="radar-shape" points="170,95 245,170 170,235 105,170"/>
+          <circle class="radar-point" cx="170" cy="95" r="3.5"/>
+          <circle class="radar-point" cx="245" cy="170" r="3.5"/>
+          <circle class="radar-point" cx="170" cy="235" r="3.5"/>
+          <circle class="radar-point" cx="105" cy="170" r="3.5"/>
+          <!-- labels -->
+          <text class="radar-label" x="170" y="50" text-anchor="middle">App Security</text>
+          <text class="radar-label" x="285" y="164" text-anchor="start">
+            <tspan x="285" dy="0">Tools &amp;</tspan>
+            <tspan x="285" dy="12">Platforms</tspan>
+          </text>
+          <text class="radar-label" x="170" y="296" text-anchor="middle">
+            <tspan x="170" dy="0">Programming</tspan>
+            <tspan x="170" dy="12">&amp; Scripting</tspan>
+          </text>
+          <text class="radar-label" x="55" y="164" text-anchor="end">
+            <tspan x="55" dy="0">Networking</tspan>
+            <tspan x="55" dy="12">&amp; Cloud</tspan>
+          </text>
+        </svg>
+        <div class="radar-caption">Self-assessed proficiency across core domains</div>
+      </div>
+
+      <div class="skill-groups reveal">
+        <div class="skill-group">
+          <h3>App Security &amp; Pentesting</h3>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Web Security (OWASP Top 10)</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Penetration Testing</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Vulnerability Assessment</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Network Security</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Burp Suite</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Nmap / SQLMap</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Kali Linux</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Wireshark / Nikto / Gobuster</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Programming &amp; Scripting</h3>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Python</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Java</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Bash Scripting</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>HTML / CSS</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Networking &amp; Cloud</h3>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>TCP/IP, DNS &amp; HTTP/HTTPS</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Subnetting &amp; Fundamentals</span></div>
+            <div class="meter"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>Active Directory Concepts</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top"><span>AWS Fundamentals / Cloud Security</span></div>
+            <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE / EDUCATION ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Experience &amp; Education</h2>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-row">
+        <div class="timeline-date">2024 — 2027</div>
+        <div class="timeline-content">
+          <h3>B.Sc Information Technology (Cybersecurity)</h3>
+          <p>Jamal Mohamed College, Tiruchirappalli — affiliated with Bharathidasan University. Coursework and labs focused on penetration testing, network security, and web application security.</p>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-date">Ongoing</div>
+        <div class="timeline-content">
+          <h3>Intern — Business Supplier Data Automation (UiPath)</h3>
+          <p>Developed RPA workflows using UiPath to streamline supplier data processing, reducing manual effort through automated data extraction, validation, and process optimization.</p>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-date">Ongoing</div>
+        <div class="timeline-content">
+          <h3>Hands-on Cybersecurity Practice</h3>
+          <p>Actively practicing penetration testing on Kali Linux and completing labs on TryHackMe, with a focus on web application security, vulnerability assessment, and tools including Burp Suite, Nmap, SQLMap, and Wireshark.</p>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-date">2023 — 2024</div>
+        <div class="timeline-content">
+          <h3>HSC (Bio Maths) — 73.83%</h3>
+          <p>Govt Boys Hr Sec School, Manamelkudi.</p>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-date">2021 — 2022</div>
+        <div class="timeline-content">
+          <h3>SSLC — 67.2%</h3>
+          <p>Govt Boys Hr Sec School, Manamelkudi.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Case Files</h2>
+    </div>
+    <div class="reveal">
+
+      <div class="project-row">
+        <div class="project-index">01</div>
+        <div class="project-body">
+          <h3>Web Application Vulnerability Testing</h3>
+          <p>Performed security testing on web applications using Burp Suite and SQLMap, identifying vulnerabilities such as SQL injection and cross-site scripting (XSS). Conducted directory enumeration with Gobuster and analyzed findings against the OWASP Top 10 standards.</p>
+          <div class="project-meta">
+            <div class="project-tags">
+              <span>Burp Suite</span><span>SQLMap</span><span>Gobuster</span><span>OWASP Top 10</span>
+            </div>
+            <a class="project-link" href="https://github.com/SH31K1" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="project-index">02</div>
+        <div class="project-body">
+          <h3>A-Phisher — Phishing Awareness Tool</h3>
+          <p>Built a phishing awareness tool that simulates real-world phishing attacks for educational and security training purposes. Designed phishing templates across 35+ realistic demo websites, captured anonymized user-interaction metrics, and applied Burp Suite / SQLMap testing to surface vulnerabilities in the demo apps — all within a controlled environment.</p>
+          <div class="project-meta">
+            <div class="project-tags">
+              <span>Phishing Simulation</span><span>Burp Suite</span><span>SQLMap</span><span>Security Awareness</span>
+            </div>
+            <a class="project-link" href="https://github.com/SH31K1" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="project-index">03</div>
+        <div class="project-body">
+          <h3>Supplier Creation Automation (UiPath RPA)</h3>
+          <p>Designed and built an RPA workflow that automates supplier data entry from Excel into a web application, using UiPath activities such as Read Range, Type Into, Click, and For Each Row. Reduced manual effort and minimized human error through end-to-end automation.</p>
+          <div class="project-meta">
+            <div class="project-tags">
+              <span>UiPath</span><span>RPA</span><span>Process Automation</span>
+            </div>
+            <a class="project-link" href="https://github.com/SH31K1" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section class="section" id="credentials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Credentials &amp; Recognition</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="cred-sub">Certifications &amp; Job Simulations</div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <span class="cert-issuer">Deloitte</span>
+          <h3>Cyber Job Simulation</h3>
+          <p>Completed a virtual cybersecurity job simulation covering threat analysis, basic risk assessment, and cyber consulting workflows.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">JPMorgan Chase &amp; Co.</span>
+          <h3>Software Engineering Job Simulation</h3>
+          <p>Completed hands-on tasks based on real-world software engineering work, including coding challenges, debugging, and basic system design.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">OPSWAT</span>
+          <h3>Critical Infrastructure Protection</h3>
+          <p>Studied cybersecurity risks in critical infrastructure and ICS/SCADA environments, along with common attack vectors and defensive strategies.</p>
+        </div>
+        <div class="cert-card">
+          <span class="cert-issuer">CappricoSec University</span>
+          <h3>Cybersecurity &amp; Ethical Hacking</h3>
+          <p>Built skills in ethical hacking and web application security, covering XSS, SQL injection, reconnaissance, and penetration testing methodologies.</p>
+        </div>
+      </div>
+
+      <div class="cred-sub">CTF Rankings</div>
+      <div class="rank-list">
+        <div class="rank-row">
+          <div class="rank-value">#45</div>
+          <p><strong>Hackquest 2k26</strong> — National-level CTF (Web category). Solved real-world web exploitation challenges.</p>
+        </div>
+        <div class="rank-row">
+          <div class="rank-value">Top 150</div>
+          <p><strong>Black Hat USA CTF 2025</strong> — Demonstrated skills in web exploitation, problem-solving, and vulnerability analysis.</p>
+        </div>
+        <div class="rank-row">
+          <div class="rank-value">#143</div>
+          <p><strong>Hackquest 2k25</strong> — National-level CTF (Web category). Demonstrated reconnaissance and vulnerability analysis skills.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section" id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Engage</h2>
+    </div>
+    <div class="contact-head reveal">
+      <h2>Let's build something <em>secure.</em></h2>
+      <p>Open to entry-level penetration testing and cybersecurity analyst roles. I usually reply within 24–48 hours.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <a class="contact-card" href="mailto:dsheik884@gmail.com">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        <span class="k">Email</span>
+        <span class="v">dsheik884@gmail.com</span>
+      </a>
+      <a class="contact-card" href="tel:+917708845657">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span class="k">Phone</span>
+        <span class="v">+91 77088 45657</span>
+      </a>
+      <a class="contact-card" href="https://github.com/SH31K1" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span class="k">GitHub</span>
+        <span class="v">github.com/SH31K1</span>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/sheik-dawood" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span class="k">LinkedIn</span>
+        <span class="v">sheik-dawood</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Sheik Dawood — Tamil Nadu, India</span>
+    <span><a href="Sheik_Dawood_Resume.pdf" target="_blank" rel="noopener">Download Résumé (PDF)</a></span>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// Scroll-reveal animation
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+
+if (reduceMotion) {
+  revealEls.forEach(el => el.classList.add('in-view'));
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+}
+</script>
+
+</body>
+</html>
